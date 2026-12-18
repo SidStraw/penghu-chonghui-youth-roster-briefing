@@ -1,3 +1,4 @@
+/** @OnlyCurrentDoc */
 /**
  * 澎湖崇慧青少年志工隊－去個資簡報資料輪詢 API (Google Apps Script)
  *
@@ -6,6 +7,8 @@
  * 2. 僅讀取《簡報資料來源》與《下拉選單設定》中的去個資分類欄位，並輸出彙整統計 JSON 供線上簡報輪詢。
  * 3. 若原有試算表已有其他 Apps Script 函式，請先依 DEPLOY_GUIDE.md 完整備份原程式碼後，
  *    再將本檔另存為新腳本檔案（例如 BriefingApi.gs）貼入，避免覆蓋既有功能。
+ * 4. 第一行的 @OnlyCurrentDoc 會把授權範圍限縮為 spreadsheets.currentonly（僅限目前這份試算表），
+ *    避免要求「存取所有試算表」的敏感權限，以免授權時被 Google 以「This app is blocked」封鎖，請勿移除。
  */
 
 const BRIEFING_API_CONFIG = {

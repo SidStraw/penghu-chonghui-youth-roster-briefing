@@ -19,6 +19,7 @@
 1. 在 Apps Script 編輯器左側點選 **「+」→ 指令碼**，命名為 `BriefingApi`（系統會建立 `BriefingApi.gs`）。
    > 這樣做不會動到你原本在 `程式碼.gs` 中的任何函式或觸發條件。
 2. 將本目錄下的 [`Code.gs`](./Code.gs) 完整內容複製並貼入 `BriefingApi.gs`，按下儲存（`Cmd + S` 或 `Ctrl + S`）。
+   > 請保留檔案第一行的 `/** @OnlyCurrentDoc */`。這行註記會把整個專案的授權範圍限縮為「僅限目前這份試算表」（`spreadsheets.currentonly`）；若移除，Apps Script 會要求「存取你所有的 Google 試算表」這種敏感權限，在非專案擁有者的帳號授權時可能直接出現 **This app is blocked** 而無法部署。
 3. （選擇性）在上方函式選單選擇 `testBuildPayload` 並按「執行」，於執行記錄確認回傳的 JSON **完全沒有姓名、電話、LINE ID、出生年月日或聯絡人資料**。
 
 ---
