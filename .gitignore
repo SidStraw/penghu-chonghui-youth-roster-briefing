@@ -1,0 +1,8 @@
+# 防止誤提交原始試算表或含個資檔案
+*.xlsx
+*.xls
+*.csv
+*.tsv
+.DS_Store
+__pycache__/
+*.pyc

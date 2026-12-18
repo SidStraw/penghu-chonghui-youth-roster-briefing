@@ -1,0 +1,361 @@
+{
+  "meta": {
+    "title": "澎湖崇慧青少年志工隊－組織與名冊統計",
+    "generatedAt": "2026-12-18 23:28:00",
+    "timezone": "Asia/Taipei",
+    "sourceMode": "snapshot",
+    "deidentified": true,
+    "piiNotice": "本資料完全排除姓名、電話、LINE ID、出生年月日、緊急聯絡人與推薦人姓名，僅含去個資統計與組織分類。"
+  },
+  "summary": {
+    "totalRegistered": 13,
+    "formalCount": 7,
+    "pendingContactCount": 4,
+    "interviewedCount": 1,
+    "deferredCount": 1,
+    "conversionRate": 0.5385,
+    "totalTemples": 7,
+    "activeTemples": 2,
+    "formalVolunteersCount": 6,
+    "assignedVolunteersCount": 3,
+    "unassignedVolunteersCount": 3,
+    "groupingRate": 0.5,
+    "coreCount": 1,
+    "coreTargetMin": 3,
+    "coreTargetMax": 5,
+    "coreAchievementRate": 0.3333,
+    "reserveCount": 2
+  },
+  "sectors": [
+    {
+      "key": "社會界",
+      "total": 10,
+      "formal": 6,
+      "pendingContact": 3,
+      "interviewed": 0,
+      "deferred": 1
+    },
+    {
+      "key": "學界",
+      "total": 1,
+      "formal": 0,
+      "pendingContact": 1,
+      "interviewed": 0,
+      "deferred": 0
+    },
+    {
+      "key": "青少年界",
+      "total": 2,
+      "formal": 1,
+      "pendingContact": 0,
+      "interviewed": 1,
+      "deferred": 0
+    }
+  ],
+  "temples": [
+    {
+      "temple": "崇慧佛院",
+      "total": 0,
+      "formal": 0,
+      "pending": 0
+    },
+    {
+      "temple": "光明壇",
+      "total": 0,
+      "formal": 0,
+      "pending": 0
+    },
+    {
+      "temple": "宏道壇",
+      "total": 0,
+      "formal": 0,
+      "pending": 0
+    },
+    {
+      "temple": "宏禮壇",
+      "total": 9,
+      "formal": 5,
+      "pending": 3
+    },
+    {
+      "temple": "宏義壇",
+      "total": 0,
+      "formal": 0,
+      "pending": 0
+    },
+    {
+      "temple": "宏德壇",
+      "total": 4,
+      "formal": 2,
+      "pending": 2
+    },
+    {
+      "temple": "宏智壇",
+      "total": 0,
+      "formal": 0,
+      "pending": 0
+    }
+  ],
+  "functionalGroups": [
+    {
+      "group": "道務組",
+      "formal": 1
+    },
+    {
+      "group": "成全組",
+      "formal": 0
+    },
+    {
+      "group": "行政總務組",
+      "formal": 2
+    },
+    {
+      "group": "影音紀錄組",
+      "formal": 0
+    }
+  ],
+  "classes": [
+    {
+      "name": "小小天使班",
+      "formal": 0,
+      "total": 0
+    },
+    {
+      "name": "小天使班",
+      "formal": 0,
+      "total": 0
+    },
+    {
+      "name": "青少年班",
+      "formal": 1,
+      "total": 2
+    },
+    {
+      "name": "新民",
+      "formal": 1,
+      "total": 1
+    },
+    {
+      "name": "至善",
+      "formal": 0,
+      "total": 0
+    },
+    {
+      "name": "培德",
+      "formal": 1,
+      "total": 2
+    },
+    {
+      "name": "行德",
+      "formal": 0,
+      "total": 2
+    },
+    {
+      "name": "崇德",
+      "formal": 0,
+      "total": 0
+    },
+    {
+      "name": "講培",
+      "formal": 0,
+      "total": 0
+    },
+    {
+      "name": "考核",
+      "formal": 1,
+      "total": 1
+    },
+    {
+      "name": "講師班",
+      "formal": 2,
+      "total": 2
+    },
+    {
+      "name": "尚未參班",
+      "formal": 1,
+      "total": 3
+    }
+  ],
+  "titles": [
+    {
+      "name": "道親",
+      "formal": 3,
+      "total": 7
+    },
+    {
+      "name": "辦事人員",
+      "formal": 0,
+      "total": 0
+    },
+    {
+      "name": "講員",
+      "formal": 1,
+      "total": 1
+    },
+    {
+      "name": "副壇主",
+      "formal": 0,
+      "total": 0
+    },
+    {
+      "name": "壇主",
+      "formal": 1,
+      "total": 2
+    },
+    {
+      "name": "講師",
+      "formal": 2,
+      "total": 3
+    }
+  ],
+  "cadreTiers": [
+    {
+      "tier": "核心策劃",
+      "formal": 1
+    },
+    {
+      "tier": "儲備核心",
+      "formal": 2
+    },
+    {
+      "tier": "執行支援",
+      "formal": 3
+    },
+    {
+      "tier": "學員（青少年界）",
+      "formal": 1
+    }
+  ],
+  "deidentifiedRows": [
+    {
+      "status": "已納入正式名冊",
+      "identity": "社會青年",
+      "sector": "社會界",
+      "temple": "宏禮壇",
+      "studyClass": "講師班",
+      "title": "講師",
+      "functionalGroup": "道務組",
+      "cadreTier": "核心策劃"
+    },
+    {
+      "status": "已納入正式名冊",
+      "identity": "社會青年",
+      "sector": "社會界",
+      "temple": "宏德壇",
+      "studyClass": "考核",
+      "title": "壇主",
+      "functionalGroup": "未分組",
+      "cadreTier": "執行支援"
+    },
+    {
+      "status": "待聯繫",
+      "identity": "社會青年",
+      "sector": "社會界",
+      "temple": "宏德壇",
+      "studyClass": "行德",
+      "title": "講師",
+      "functionalGroup": "未分組",
+      "cadreTier": "執行支援"
+    },
+    {
+      "status": "待聯繫",
+      "identity": "社會青年",
+      "sector": "社會界",
+      "temple": "宏德壇",
+      "studyClass": "行德",
+      "title": "壇主",
+      "functionalGroup": "未分組",
+      "cadreTier": "執行支援"
+    },
+    {
+      "status": "已納入正式名冊",
+      "identity": "社會青年",
+      "sector": "社會界",
+      "temple": "宏德壇",
+      "studyClass": "講師班",
+      "title": "講師",
+      "functionalGroup": "未分組",
+      "cadreTier": "執行支援"
+    },
+    {
+      "status": "已納入正式名冊",
+      "identity": "社會青年",
+      "sector": "社會界",
+      "temple": "宏禮壇",
+      "studyClass": "培德",
+      "title": "講員",
+      "functionalGroup": "行政總務組",
+      "cadreTier": "儲備核心"
+    },
+    {
+      "status": "暫緩／不納入",
+      "identity": "社會青年",
+      "sector": "社會界",
+      "temple": "宏禮壇",
+      "studyClass": "培德",
+      "title": "道親",
+      "functionalGroup": "未分組",
+      "cadreTier": "執行支援"
+    },
+    {
+      "status": "已納入正式名冊",
+      "identity": "社會青年",
+      "sector": "社會界",
+      "temple": "宏禮壇",
+      "studyClass": "新民",
+      "title": "道親",
+      "functionalGroup": "行政總務組",
+      "cadreTier": "儲備核心"
+    },
+    {
+      "status": "待聯繫",
+      "identity": "社會青年",
+      "sector": "社會界",
+      "temple": "宏禮壇",
+      "studyClass": "尚未參班",
+      "title": "道親",
+      "functionalGroup": "未分組",
+      "cadreTier": "執行支援"
+    },
+    {
+      "status": "已納入正式名冊",
+      "identity": "社會青年",
+      "sector": "社會界",
+      "temple": "宏禮壇",
+      "studyClass": "尚未參班",
+      "title": "道親",
+      "functionalGroup": "未分組",
+      "cadreTier": "執行支援"
+    },
+    {
+      "status": "已面談",
+      "identity": "國中",
+      "sector": "青少年界",
+      "temple": "宏禮壇",
+      "studyClass": "青少年班",
+      "title": "道親",
+      "functionalGroup": "未分組",
+      "cadreTier": "學員（青少年界）"
+    },
+    {
+      "status": "已納入正式名冊",
+      "identity": "國中",
+      "sector": "青少年界",
+      "temple": "宏禮壇",
+      "studyClass": "青少年班",
+      "title": "道親",
+      "functionalGroup": "未分組",
+      "cadreTier": "學員（青少年界）"
+    },
+    {
+      "status": "待聯繫",
+      "identity": "高中生",
+      "sector": "學界",
+      "temple": "宏禮壇",
+      "studyClass": "尚未參班",
+      "title": "道親",
+      "functionalGroup": "未分組",
+      "cadreTier": "學員（青少年界）"
+    }
+  ]
+}

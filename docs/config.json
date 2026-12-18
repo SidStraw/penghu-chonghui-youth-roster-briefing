@@ -1,0 +1,5 @@
+{
+  "webAppUrl": "",
+  "pollIntervalSeconds": 60,
+  "note": "請依 apps-script/DEPLOY_GUIDE.md 部署 Web App 後，將網址填入 webAppUrl 欄位，簡報即自動啟用即時輪詢。留空時自動使用內建去個資快照 data.json。"
+}

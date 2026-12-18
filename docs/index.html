@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>澎湖崇慧青少年志工隊－組織章程與名冊運作簡報</title>
+  <style>
+    :root {
+      --bg: #FBF8F3;
+      --surface: #FFFFFF;
+      --surface-soft: #F4EFE6;
+      --border: #E2D9C9;
+      --ink: #221E1A;
+      --ink-muted: #584F45;
+      --teal: #1E5F54;
+      --teal-soft: #E7F2EF;
+      --amber: #A66B1F;
+      --amber-soft: #FBF1E1;
+      --brick: #A64234;
+      --brick-soft: #FAEBE8;
+      --green: #256B49;
+      --green-soft: #E6F4EC;
+      --radius: 16px;
+      --shadow: 0 4px 18px rgba(34, 30, 26, 0.06);
+      --base-font: 18px;
+    }
+
+    html {
+      font-size: var(--base-font);
+      scroll-behavior: smooth;
+    }
+    html.font-lg { --base-font: 20px; }
+    html.font-xl { --base-font: 22px; }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Control Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(251, 248, 243, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 2px solid var(--border);
+      padding: 0.6rem 1rem;
+    }
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--teal);
+    }
+    .brand-badge {
+      background: var(--teal);
+      color: #fff;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 0.35rem 0.75rem;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+    .btn:hover { border-color: var(--teal); color: var(--teal); }
+    .btn.active, .btn-primary {
+      background: var(--teal);
+      color: #fff;
+      border-color: var(--teal);
+    }
+    .btn-primary:hover { background: #174B42; color: #fff; }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      cursor: pointer;
+    }
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--amber);
+      flex-shrink: 0;
+    }
+    .status-dot.live { background: var(--green); }
+
+    /* Chapter Nav Strip */
+    .chapter-nav {
+      max-width: 1120px;
+      margin: 0.65rem auto 0;
+      padding: 0 1rem;
+      display: flex;
+      gap: 0.4rem;
+      overflow-x: auto;
+      scrollbar-width: thin;
+      padding-bottom: 0.25rem;
+    }
+    .chapter-btn {
+      flex: 0 0 auto;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-muted);
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .chapter-btn:hover { border-color: var(--teal); color: var(--teal); }
+    .chapter-btn.active {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #fff;
+    }
+
+    /* Main Slide Stage */
+    .stage {
+      max-width: 1120px;
+      margin: 0.9rem auto 5.5rem;
+      padding: 0 1rem;
+    }
+
+    .slide {
+      display: none;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      padding: 2rem 2.2rem;
+      min-height: 540px;
+      animation: fadeSlide 0.22s ease;
+    }
+    .slide.active { display: block; }
+
+    body.overview-mode .slide {
+      display: block;
+      margin-bottom: 1.6rem;
+      min-height: auto;
+    }
+    body.overview-mode .bottom-bar,
+    body.overview-mode .chapter-nav {
+      display: none;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0.35; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .slide-kicker {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--teal);
+      background: var(--teal-soft);
+      padding: 0.22rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 0.65rem;
+    }
+    .slide h1 {
+      font-family: "Songti TC", "Noto Serif TC", "PMingLiU", serif;
+      font-size: 2rem;
+      line-height: 1.3;
+      margin: 0 0 0.6rem;
+      color: var(--ink);
+    }
+    .slide h2 {
+      font-family: "Songti TC", "Noto Serif TC", "PMingLiU", serif;
+      font-size: 1.65rem;
+      line-height: 1.35;
+      margin: 0 0 0.5rem;
+      color: var(--ink);
+    }
+    .slide-lead {
+      font-size: 1rem;
+      color: var(--ink-muted);
+      margin: 0 0 1.4rem;
+      max-width: 52rem;
+    }
+
+    /* Grids & Cards */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.9rem; }
+
+    .card {
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.15rem 1.25rem;
+    }
+    .card-white {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.15rem 1.25rem;
+    }
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin: 0 0 0.45rem;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .card-text {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      margin: 0;
+    }
+
+    .kpi-card {
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.1rem 1.2rem;
+    }
+    .kpi-label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+    .kpi-num {
+      font-size: 2.15rem;
+      font-weight: 900;
+      line-height: 1.15;
+      margin: 0.25rem 0;
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-sub {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+    }
+
+    .c-teal { color: var(--teal); }
+    .c-amber { color: var(--amber); }
+    .c-brick { color: var(--brick); }
+    .c-green { color: var(--green); }
+
+    .tag {
+      display: inline-block;
+      padding: 0.15rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+    }
+    .tag-teal { background: var(--teal-soft); color: var(--teal); }
+    .tag-amber { background: var(--amber-soft); color: var(--amber); }
+    .tag-brick { background: var(--brick-soft); color: var(--brick); }
+    .tag-green { background: var(--green-soft); color: var(--green); }
+
+    /* Progress Bars */
+    .bar-row { margin-bottom: 0.85rem; }
+    .bar-row:last-child { margin-bottom: 0; }
+    .bar-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+    }
+    .bar-track {
+      height: 14px;
+      background: #E9E2D6;
+      border-radius: 999px;
+      overflow: hidden;
+      position: relative;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+    .bar-fill-light {
+      position: absolute;
+      left: 0;
+      top: 0;
+      height: 100%;
+      border-radius: 999px;
+      opacity: 0.32;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+      text-align: left;
+    }
+    th {
+      background: var(--surface-soft);
+      padding: 0.7rem 0.85rem;
+      font-weight: 800;
+      border-bottom: 1.5px solid var(--border);
+      white-space: nowrap;
+    }
+    td {
+      padding: 0.68rem 0.85rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: none; }
+
+    /* Callout Banner */
+    .callout {
+      border-left: 5px solid var(--teal);
+      background: var(--teal-soft);
+      padding: 0.9rem 1.1rem;
+      border-radius: 0 12px 12px 0;
+      font-size: 0.9rem;
+      margin-top: 1.1rem;
+    }
+    .callout-amber {
+      border-left-color: var(--amber);
+      background: var(--amber-soft);
+    }
+
+    /* Flow Arrow */
+    .flow-step {
+      position: relative;
+      background: var(--surface-soft);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.15rem;
+    }
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2rem;
+      height: 2rem;
+      border-radius: 50%;
+      background: var(--teal);
+      color: #fff;
+      font-weight: 900;
+      font-size: 0.95rem;
+      margin-bottom: 0.5rem;
+    }
+
+    /* Bottom Navigation Bar (Elder-friendly large buttons) */
+    .bottom-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 40;
+      background: rgba(251, 248, 243, 0.97);
+      border-top: 2px solid var(--border);
+      padding: 0.65rem 1rem;
+    }
+    .bottom-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.8rem;
+    }
+    .nav-big-btn {
+      appearance: none;
+      border: 2px solid var(--teal);
+      background: var(--surface);
+      color: var(--teal);
+      padding: 0.55rem 1.35rem;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+      min-width: 120px;
+      transition: all 0.15s ease;
+    }
+    .nav-big-btn.next {
+      background: var(--teal);
+      color: #fff;
+    }
+    .nav-big-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+    .page-indicator {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--ink);
+      text-align: center;
+    }
+
+    /* Modal for Polling Settings */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(34, 30, 26, 0.55);
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 560px;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      padding: 1.4rem 1.5rem;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.22);
+    }
+    .modal h3 { margin: 0 0 0.5rem; font-size: 1.2rem; }
+    .modal input {
+      width: 100%;
+      padding: 0.65rem 0.8rem;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-family: inherit;
+      margin-top: 0.35rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 820px) {
+      .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      .slide { padding: 1.3rem 1.15rem; min-height: auto; }
+      .slide h1 { font-size: 1.55rem; }
+      .slide h2 { font-size: 1.35rem; }
+      .nav-big-btn { padding: 0.5rem 0.95rem; min-width: 96px; font-size: 0.88rem; }
+    }
+
+    /* Print Styles */
+    @media print {
+      .topbar, .chapter-nav, .bottom-bar, .no-print { display: none !important; }
+      body { background: #fff; }
+      .stage { margin: 0; padding: 0; max-width: none; }
+      .slide {
+        display: block !important;
+        box-shadow: none;
+        border: 1px solid #ccc;
+        margin-bottom: 1.2rem;
+        page-break-after: always;
+        break-after: page;
+        min-height: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Top Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span>澎湖崇慧青少年志工隊</span>
+        <span class="brand-badge">去個資簡報版</span>
+      </div>
+      <div class="controls">
+        <button id="status-btn" class="status-pill" title="點擊設定即時輪詢網址">
+          <span id="status-dot" class="status-dot"></span>
+          <span id="status-text">載入資料中…</span>
+        </button>
+        <button id="refresh-btn" class="btn" title="立即重新讀取最新資料">🔄 更新</button>
+        <button id="font-btn" class="btn" title="切換字體大小">🔎 字體：標準</button>
+        <button id="overview-btn" class="btn" title="展開全部投影片以便閱讀或列印">📄 展開／列印</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Chapter Navigation -->
+  <nav id="chapter-nav" class="chapter-nav" aria-label="簡報章節目錄"></nav>
+
+  <!-- Slides Container -->
+  <main class="stage">
+
+    <!-- SLIDE 1: Cover -->
+    <section class="slide active" data-title="1. 封面總覽">
+      <span class="slide-kicker">第 1 頁・給前賢長輩的一目瞭然簡報</span>
+      <h1>澎湖崇慧青少年志工隊<br/>成員名冊與組織章程運作說明</h1>
+      <p class="slide-lead">
+        這份簡報用最白話的方式，向各位點傳師、壇主與前賢長輩說明：<strong>這份成員名冊在做什麼、維護者平常在忙什麼、團隊如何依照組織章程分成三大區塊</strong>，以及目前各公壇的推動現況。
+      </p>
+
+      <div class="grid-4" style="margin-bottom: 1.2rem;">
+        <div class="kpi-card">
+          <div class="kpi-label">各公壇總推薦人數</div>
+          <div class="kpi-num c-teal" data-bind="totalRegistered">--</div>
+          <div class="kpi-sub">含已納入、待聯繫與面談中</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">已納入正式名冊</div>
+          <div class="kpi-num c-green" data-bind="formalCount">--</div>
+          <div class="kpi-sub">納入轉換率 <strong data-bind="conversionRate">--</strong></div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">已參與推薦之公壇</div>
+          <div class="kpi-num c-amber"><span data-bind="activeTemples">--</span> / <span data-bind="totalTemples">--</span> 壇</div>
+          <div class="kpi-sub">制度涵蓋 7 個公壇</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">持續聯繫與面談中</div>
+          <div class="kpi-num c-brick" data-bind="pendingTotal">--</div>
+          <div class="kpi-sub">待聯繫 <span data-bind="pendingContactCount">--</span>・已面談 <span data-bind="interviewedCount">--</span></div>
+        </div>
+      </div>
+
+      <div class="callout">
+        <strong>🔒 隱私安心說明：</strong>為保護所有道親與孩子們的隱私，本線上簡報<strong>完全排除姓名、電話、LINE、出生日期與聯絡人資料</strong>，只呈現組織章程與即時統計數字。資料最後更新：<strong data-bind="generatedAt">--</strong>。
+      </div>
+    </section>
+
+    <!-- SLIDE 2: What is this sheet doing? -->
+    <section class="slide" data-title="2. 報表在做什麼">
+      <span class="slide-kicker">第 2 頁・系統定位</span>
+      <h2>這份成員名冊到底在做什麼？</h2>
+      <p class="slide-lead">
+        它不只是傳統的「聯絡電話簿」，而是一套<strong>「人才推薦追蹤 ＋ 自動分界管理 ＋ 幹部傳承看板」</strong>。設計上只要在唯一的主表輸入資料，其餘 7 張分頁就會全部自動整理好。
+      </p>
+
+      <div class="grid-3">
+        <div class="flow-step">
+          <div class="step-num">1</div>
+          <div class="card-title">匯集各公壇推薦（總名冊）</div>
+          <p class="card-text">
+            各公壇前賢推薦的青年或孩子，都會先登錄在《總名冊》，清楚記錄目前是「待聯繫」、「已面談」還是「已納入正式名冊」，不會漏掉任何一位好人才。
+          </p>
+        </div>
+        <div class="flow-step">
+          <div class="step-num">2</div>
+          <div class="card-title">依年齡自動分成三大區塊</div>
+          <p class="card-text">
+            只要審核改為「已納入正式名冊」，試算表就會自動把人分送到<strong>社會界、學界、青少年界</strong>三張名冊，完全不需要人工重複抄寫。
+          </p>
+        </div>
+        <div class="flow-step">
+          <div class="step-num">3</div>
+          <div class="card-title">即時產出統計看板與簡報</div>
+          <p class="card-text">
+            系統自動計算各公壇進度、四大功能組人力缺口、班程進修與幹部梯隊，並自動過濾個人資料，讓本線上簡報隨時呈現最新現況。
+          </p>
+        </div>
+      </div>
+
+      <div class="callout callout-amber">
+        <strong>💡 一句話總結：</strong>過去要翻好幾份名單才知道哪一壇缺人、哪一組缺幹部；現在這套報表讓整個澎湖崇慧青少年志工隊的運作<strong>一目瞭然、有制度可循</strong>。
+      </div>
+    </section>
+
+    <!-- SLIDE 3: What does the maintainer do? -->
+    <section class="slide" data-title="3. 維護者在做什麼">
+      <span class="slide-kicker">第 3 頁・幕後用心</span>
+      <h2>報表的維護者平常在做什麼？</h2>
+      <p class="slide-lead">
+        這套系統背後有一位專責維護者持續整理資料與優化流程，讓前賢長輩開會時有清楚依據、讓幹部做事有方向。日常主要包含四大工作：
+      </p>
+
+      <div class="grid-2">
+        <div class="card-white">
+          <div class="card-title"><span class="tag tag-teal">工作一</span> 承接推薦與關懷追蹤</div>
+          <p class="card-text">
+            彙整各公壇提報的名單，逐一追蹤「待聯繫 → 初次面談關懷 → 評估意向 → 正式編入名冊」的每個階段，確保每一位被推薦的人都有著落。
+          </p>
+        </div>
+        <div class="card-white">
+          <div class="card-title"><span class="tag tag-amber">工作二</span> 維護唯一主表與自動升級</div>
+          <p class="card-text">
+            維護《總名冊》與《下拉選單設定》的規則，讓系統在每年 <strong>9 月 1 日新學年度</strong>自動幫國中小孩子升級年級與對應班程，減少人工作業疏漏。
+          </p>
+        </div>
+        <div class="card-white">
+          <div class="card-title"><span class="tag tag-brick">工作三</span> 盤點人力缺口與幹部傳承</div>
+          <p class="card-text">
+            定期透過看板檢查四大功能組人力是否平衡，追蹤「核心策劃」與「儲備核心」的一對一雙人備位傳承，提早發現斷層並向長輩回報。
+          </p>
+        </div>
+        <div class="card-white">
+          <div class="card-title"><span class="tag tag-green">工作四</span> 嚴守道親個資與產出簡報</div>
+          <p class="card-text">
+            把含有聯絡方式的內部總表，與去個資的《簡報資料來源》清楚分開，讓對外報告與這份線上簡報都能安心分享，兼顧透明與隱私。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: Charter 1 - Three Sectors -->
+    <section class="slide" data-title="4. 章程：三大區塊">
+      <span class="slide-kicker">第 4 頁・組織章程（一）</span>
+      <h2>組織章程：依年齡與就學階段劃分「三大區塊」</h2>
+      <p class="slide-lead">
+        為了讓不同年齡層的志工與孩子各司其職、順暢銜接，組織章程將全隊清楚分為<strong>社會界、學界、青少年界</strong>三個區塊：
+      </p>
+
+      <div id="sectors-container" class="grid-3"></div>
+
+      <div class="callout">
+        <strong>📌 現況觀察：</strong>目前正式隊伍以<strong>社會界青年</strong>為主力（佔比最高），作為帶領與後勤骨幹；<strong>學界（大專／高中）</strong>名冊架構已預留完備，正等待更多青年銜接加入；<strong>青少年界</strong>則專心培育道苗，免列功能組負擔。
+      </div>
+    </section>
+
+    <!-- SLIDE 5: Charter 2 - Age Progression & Study Classes -->
+    <section class="slide" data-title="5. 章程：學齡與班程">
+      <span class="slide-kicker">第 5 頁・組織章程（二）</span>
+      <h2>學齡自動升級與道場班程銜接制度</h2>
+      <p class="slide-lead">
+        試算表內建「<strong>每年 9 月 1 日學年度基準</strong>」自動換算機制，陪伴孩子從國小一路成長、銜接至學界與社會界研究班：
+      </p>
+
+      <div class="grid-2" style="align-items: start;">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>學齡階段</th>
+                <th>對應道場班程</th>
+                <th>培育重點與升階規則</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>學齡前</strong><br/><span style="font-size:0.78rem;color:var(--ink-muted)">未滿 6 歲</span></td>
+                <td>幼幼班／學齡前</td>
+                <td>由家長隨壇照顧</td>
+              </tr>
+              <tr>
+                <td><strong>國小 1～3 年級</strong><br/><span style="font-size:0.78rem;color:var(--ink-muted)">約 6～9 歲</span></td>
+                <td><span class="tag tag-brick">小小天使班</span></td>
+                <td>生命教育、孝悌感恩、啟蒙故事</td>
+              </tr>
+              <tr>
+                <td><strong>國小 4～6 年級</strong><br/><span style="font-size:0.78rem;color:var(--ink-muted)">約 9～12 歲</span></td>
+                <td><span class="tag tag-brick">小天使班</span></td>
+                <td>生活禮儀、經典背誦、團體合作</td>
+              </tr>
+              <tr>
+                <td><strong>國中 1～3 年級</strong><br/><span style="font-size:0.78rem;color:var(--ink-muted)">約 12～15 歲</span></td>
+                <td><span class="tag tag-brick">青少年班</span></td>
+                <td>志工服務體驗、立志向學、品格成全</td>
+              </tr>
+              <tr>
+                <td><strong>高中 1～3 年級</strong><br/><span style="font-size:0.78rem;color:var(--ink-muted)">約 15～18 歲</span></td>
+                <td><span class="tag tag-amber">新民／至善班</span></td>
+                <td><strong>升高中自動提醒轉入「學界名冊」</strong></td>
+              </tr>
+              <tr>
+                <td><strong>大專／社會界</strong><br/><span style="font-size:0.78rem;color:var(--ink-muted)">18 歲以上</span></td>
+                <td><span class="tag tag-teal">五年研究班～講師班</span></td>
+                <td>新民→至善→培德→行德→崇德→講培／考核／講師班</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card-white">
+          <div class="card-title">目前正式成員班程分佈（即時統計）</div>
+          <p class="card-text" style="margin-bottom: 0.9rem;">呈現已納入正式名冊成員目前參與的班程分佈：</p>
+          <div id="classes-bars"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: Charter 3 - Functional Groups & Cadre Tiers -->
+    <section class="slide" data-title="6. 章程：功能組與梯隊">
+      <span class="slide-kicker">第 6 頁・組織章程（三）</span>
+      <h2>四大功能組分工與幹部四層傳承梯隊</h2>
+      <p class="slide-lead">
+        為了讓活動順利運作、經驗不中斷，組織設有<strong>四大功能組</strong>，並建立<strong>「核心帶儲備」的雙人備位傳承制度</strong>：
+      </p>
+
+      <div class="grid-2" style="align-items: start;">
+        <div class="card-white">
+          <div class="card-title">🛠️ 四大功能組人力配置</div>
+          <p class="card-text" style="margin-bottom: 0.85rem;">
+            母數為社會界與學界正式志工（共 <strong data-bind="formalVolunteersCount">--</strong> 位，青少年學員免列組），目前分組達成率 <strong class="c-teal" data-bind="groupingRate">--</strong>：
+          </p>
+          <div id="func-groups-bars"></div>
+        </div>
+
+        <div class="card-white">
+          <div class="card-title">🎖️ 幹部四層梯隊與雙人備位</div>
+          <p class="card-text" style="margin-bottom: 0.85rem;">
+            核心策劃目標 <strong>3～5 位</strong>（目前達成率 <strong class="c-amber" data-bind="coreAchievementRate">--</strong>），由核心一對一帶領儲備核心：
+          </p>
+          <div id="cadre-tiers-bars"></div>
+          <div style="margin-top: 1rem; padding-top: 0.85rem; border-top: 1.5px solid var(--border);">
+            <div style="font-size: 0.85rem; font-weight: 800; margin-bottom: 0.4rem;">正式成員天職結構</div>
+            <div id="titles-pills" style="display:flex; flex-wrap:wrap; gap:0.4rem;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: Where do people come from? -->
+    <section class="slide" data-title="7. 人員從哪裡來">
+      <span class="slide-kicker">第 7 頁・來源分析</span>
+      <h2>團隊成員從哪裡來？（7 大公壇覆蓋與推薦進度）</h2>
+      <p class="slide-lead">
+        澎湖崇慧系統預設涵蓋 <strong>7 個公壇</strong>。從最新統計可以清楚看見各公壇目前的推薦情形與尚待開拓的潛力空間：
+      </p>
+
+      <div class="grid-2" style="align-items: start;">
+        <div class="card-white">
+          <div class="card-title">🏛️ 7 大公壇推薦與正式納入分佈</div>
+          <p class="card-text" style="margin-bottom: 0.9rem;">深色條為「已納入正式」，淺色條為「總推薦人數」：</p>
+          <div id="temples-bars"></div>
+        </div>
+
+        <div class="card-white">
+          <div class="card-title">📋 推薦審核轉換進度</div>
+          <p class="card-text" style="margin-bottom: 0.9rem;">追蹤各公壇提報名單的聯繫與審核狀態：</p>
+          <div id="funnel-bars"></div>
+          <div class="callout callout-amber" style="margin-top: 1rem;">
+            <strong>🌱 開拓重點：</strong>目前已有 <strong data-bind="activeTemples">--</strong> 個公壇開始推薦，其餘 <strong data-bind="inactiveTemples">--</strong> 個公壇尚未送出名單，若能請各壇壇主前賢一同推薦，隊伍將能快速茁壯。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: Summary & Call to Action -->
+    <section class="slide" data-title="8. 現況盤點與建議">
+      <span class="slide-kicker">第 8 頁・團隊盤點</span>
+      <h2>現況總結與請前賢長輩協助的四個方向</h2>
+      <p class="slide-lead">
+        志工隊的制度、分流工具與骨幹梯隊都已順利起跑，接下來最需要各公壇長輩與幹部一起協力推進四件事：
+      </p>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title"><span class="tag tag-teal">方向 1</span> 擴大其餘 5 個公壇推薦</div>
+          <p class="card-text">
+            鼓勵尚未提報的公壇（崇慧佛院、光明壇、宏道壇、宏義壇、宏智壇）一起發掘合適的社會青年與國中小道苗，讓全區力量均衡匯聚。
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-title"><span class="tag tag-amber">方向 2</span> 補齊「學界」大專高中橋樑</div>
+          <p class="card-text">
+            目前學界正式編制尚為空窗，建議優先關懷待聯繫的高中人選，並開拓大專青年加入，承接社會界與青少年界之間的陪伴傳承。
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-title"><span class="tag tag-brick">方向 3</span> 補足成全組、影音組與雙人備位</div>
+          <p class="card-text">
+            為已納入但尚未分組的社會界志工安排「成全組」或「影音紀錄組」任務，並為 2 位儲備核心明確指定一對一核心策劃搭檔。
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-title"><span class="tag tag-green">方向 4</span> 持續跟進待聯繫名單</div>
+          <p class="card-text">
+            目前尚有 <strong data-bind="pendingContactCount">--</strong> 位待聯繫人選，完成初次關懷面談後即可大幅提升正式隊伍能量。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 9: Live Polling & Privacy Info -->
+    <section class="slide" data-title="9. 即時同步與隱私">
+      <span class="slide-kicker">第 9 頁・系統運作與安全</span>
+      <h2>這份簡報如何自動更新？個資安全嗎？</h2>
+      <p class="slide-lead">
+        本簡報設計為<strong>「自動輪詢去個資資料」</strong>的線上網頁，長輩隨時打開網址就能看到最新進度，同時完全守護道親隱私。
+      </p>
+
+      <div class="grid-2">
+        <div class="card-white">
+          <div class="card-title">🔄 定時輪詢自動同步機制</div>
+          <p class="card-text" style="margin-bottom: 0.75rem;">
+            當維護者在原始 Google 試算表部署好去個資 Apps Script 端點後，本簡報會每 <strong>60 秒自動輪詢一次</strong>最新統計數據（也可隨時點上方「🔄 更新」立即重抓）。
+          </p>
+          <p class="card-text">
+            <strong>目前連線模式：</strong><span id="detail-mode-text" style="font-weight:800; color: var(--teal);">載入中…</span><br/>
+            <strong>最後資料時間：</strong><span data-bind="generatedAt">--</span>
+          </p>
+          <div class="no-print" style="margin-top: 1rem; display: flex; flex-wrap: wrap; gap: 0.5rem;">
+            <button id="open-config-btn" class="btn btn-primary">⚙️ 設定即時輪詢網址</button>
+            <button id="print-now-btn" class="btn">🖨️ 全部展開並準備列印</button>
+          </div>
+        </div>
+
+        <div class="card-white">
+          <div class="card-title">🔒 嚴格零個資（Zero-PII）保證</div>
+          <ul class="card-text" style="padding-left: 1.2rem; margin: 0; line-height: 1.8;">
+            <li><strong>完全不讀取</strong>：姓名、電話、LINE ID、出生年月日、緊急聯絡人、推薦人與引保師姓名。</li>
+            <li><strong>只讀取</strong>：《簡報資料來源》的 7 個分類欄位（狀態、身分別、公壇、班程、天職、功能組、幹部定位）。</li>
+            <li><strong>安心分享</strong>：即使在各公壇群組轉傳此簡報網址，也不會有任何個人隱私外洩風險。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Fixed Bottom Slide Controls -->
+  <footer class="bottom-bar">
+    <div class="bottom-inner">
+      <button id="prev-btn" class="nav-big-btn">⬅️ 上一頁</button>
+      <div class="page-indicator">
+        第 <span id="cur-page">1</span> 頁 ／ 共 <span id="total-pages">9</span> 頁
+        <div id="cur-title" style="font-size: 0.76rem; font-weight: 600; color: var(--ink-muted);">封面總覽</div>
+      </div>
+      <button id="next-btn" class="nav-big-btn next">下一頁 ➡️</button>
+    </div>
+  </footer>
+
+  <!-- Polling Settings Modal -->
+  <div id="config-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal">
+      <h3>⚙️ 即時資料輪詢設定（去個資 API）</h3>
+      <p style="font-size: 0.85rem; color: var(--ink-muted); margin: 0 0 0.9rem;">
+        貼上部署好的 Google Apps Script Web App 網址（結尾為 <code>/exec</code>），簡報即會每 60 秒自動輪詢最新去個資統計。留空則使用內建去個資快照 <code>data.json</code>。
+      </p>
+      <label style="display:block; font-size:0.84rem; font-weight:700;">
+        Apps Script Web App 網址：
+        <input id="webapp-url-input" type="url" placeholder="https://script.google.com/macros/s/.../exec" />
+      </label>
+      <div id="config-msg" style="font-size: 0.8rem; margin-top: 0.55rem; min-height: 1.2rem; color: var(--teal);"></div>
+      <div style="display:flex; justify-content:flex-end; gap:0.5rem; margin-top: 1rem;">
+        <button id="clear-config-btn" class="btn">恢復內建快照</button>
+        <button id="close-config-btn" class="btn">關閉</button>
+        <button id="save-config-btn" class="btn btn-primary">套用並立即同步</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    let currentIndex = 0;
+    let fontLevel = 0; // 0:標準, 1:大字, 2:特大字
+    let overviewMode = false;
+    let pollTimer = null;
+    let activeConfig = { webAppUrl: '', pollIntervalSeconds: 60 };
+
+    const SECTOR_META = {
+      '社會界': {
+        tag: '社會青年',
+        color: 'var(--teal)',
+        tagClass: 'tag-teal',
+        desc: '決策核心、儲備幹部與活動執行主力，承擔隊務推動與陪伴後進。'
+      },
+      '學界': {
+        tag: '大專／高中部',
+        color: 'var(--amber)',
+        tagClass: 'tag-amber',
+        desc: '承上啟下的青年銜接梯隊，擔任活動執行幹部與營隊支援人力。'
+      },
+      '青少年界': {
+        tag: '國中／國小',
+        color: 'var(--brick)',
+        tagClass: 'tag-brick',
+        desc: '道苗培育成全對象，參與志工體驗與常規學習，依章程免列功能組。'
+      }
+    };
+
+    const TIER_DESC = {
+      '核心策劃': '方案統籌與領導（目標 3～5 位），一對一帶領儲備核心',
+      '儲備核心': '協同組務行政與演練，落實雙人備位傳承',
+      '執行支援': '營隊隊輔、活動執行與庶務支援',
+      '學員（青少年界）': '道苗培育對象，志工體驗與常規學習'
+    };
+
+    // Build chapter nav
+    const navEl = document.getElementById('chapter-nav');
+    slides.forEach((s, idx) => {
+      const btn = document.createElement('button');
+      btn.className = 'chapter-btn' + (idx === 0 ? ' active' : '');
+      btn.textContent = s.dataset.title;
+      btn.addEventListener('click', () => goToSlide(idx));
+      navEl.appendChild(btn);
+    });
+    document.getElementById('total-pages').textContent = slides.length;
+
+    function goToSlide(idx) {
+      if (idx < 0 || idx >= slides.length) return;
+      slides[currentIndex].classList.remove('active');
+      navEl.children[currentIndex].classList.remove('active');
+      currentIndex = idx;
+      slides[currentIndex].classList.add('active');
+      navEl.children[currentIndex].classList.add('active');
+      navEl.children[currentIndex].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+
+      document.getElementById('cur-page').textContent = currentIndex + 1;
+      document.getElementById('cur-title').textContent = slides[currentIndex].dataset.title;
+      document.getElementById('prev-btn').disabled = currentIndex === 0;
+      document.getElementById('next-btn').disabled = currentIndex === slides.length - 1;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.getElementById('prev-btn').addEventListener('click', () => goToSlide(currentIndex - 1));
+    document.getElementById('next-btn').addEventListener('click', () => goToSlide(currentIndex + 1));
+
+    document.addEventListener('keydown', (e) => {
+      if (overviewMode || document.getElementById('config-modal').classList.contains('open')) return;
+      if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
+        if (currentIndex < slides.length - 1) { e.preventDefault(); goToSlide(currentIndex + 1); }
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        if (currentIndex > 0) { e.preventDefault(); goToSlide(currentIndex - 1); }
+      }
+    });
+
+    // Font size toggle
+    const fontBtn = document.getElementById('font-btn');
+    const fontLabels = ['🔎 字體：標準', '🔎 字體：大字', '🔎 字體：特大字'];
+    fontBtn.addEventListener('click', () => {
+      fontLevel = (fontLevel + 1) % 3;
+      document.documentElement.classList.remove('font-lg', 'font-xl');
+      if (fontLevel === 1) document.documentElement.classList.add('font-lg');
+      if (fontLevel === 2) document.documentElement.classList.add('font-xl');
+      fontBtn.textContent = fontLabels[fontLevel];
+    });
+
+    // Overview / Print toggle
+    const overviewBtn = document.getElementById('overview-btn');
+    function setOverview(on) {
+      overviewMode = on;
+      document.body.classList.toggle('overview-mode', on);
+      overviewBtn.classList.toggle('active', on);
+      overviewBtn.textContent = on ? '📑 返回翻頁模式' : '📄 展開／列印';
+    }
+    overviewBtn.addEventListener('click', () => setOverview(!overviewMode));
+    document.getElementById('print-now-btn').addEventListener('click', () => {
+      setOverview(true);
+      setTimeout(() => window.print(), 200);
+    });
+
+    // Format percentage
+    function pct(val) {
+      return (Number(val || 0) * 100).toFixed(1) + '%';
+    }
+
+    // Render all dynamic data bindings
+    function renderData(data, modeLabel, isLive) {
+      const s = data.summary || {};
+      const bindMap = {
+        totalRegistered: s.totalRegistered ?? 0,
+        formalCount: s.formalCount ?? 0,
+        conversionRate: pct(s.conversionRate),
+        activeTemples: s.activeTemples ?? 0,
+        totalTemples: s.totalTemples ?? 7,
+        inactiveTemples: (s.totalTemples ?? 7) - (s.activeTemples ?? 0),
+        pendingContactCount: s.pendingContactCount ?? 0,
+        interviewedCount: s.interviewedCount ?? 0,
+        pendingTotal: (s.pendingContactCount ?? 0) + (s.interviewedCount ?? 0),
+        formalVolunteersCount: s.formalVolunteersCount ?? 0,
+        groupingRate: pct(s.groupingRate),
+        coreAchievementRate: pct(s.coreAchievementRate),
+        generatedAt: (data.meta && data.meta.generatedAt) ? data.meta.generatedAt : '—'
+      };
+
+      document.querySelectorAll('[data-bind]').forEach(el => {
+        const key = el.dataset.bind;
+        if (key in bindMap) el.textContent = bindMap[key];
+      });
+
+      // Status pill
+      const dot = document.getElementById('status-dot');
+      dot.classList.toggle('live', !!isLive);
+      document.getElementById('status-text').textContent = modeLabel;
+      document.getElementById('detail-mode-text').textContent = isLive
+        ? `已連線即時輪詢（每 ${activeConfig.pollIntervalSeconds} 秒自動更新）`
+        : '內建去個資最新快照（尚未設定即時 Web App 網址）';
+
+      // Slide 4: Sectors
+      const secEl = document.getElementById('sectors-container');
+      const totalReg = Math.max(s.totalRegistered || 1, 1);
+      secEl.innerHTML = (data.sectors || []).map(sec => {
+        const m = SECTOR_META[sec.key] || { tag: '', color: 'var(--teal)', tagClass: 'tag-teal', desc: '' };
+        const formalPct = s.formalCount > 0 ? Math.round((sec.formal / s.formalCount) * 100) : 0;
+        const barW = Math.round((sec.total / totalReg) * 100);
+        return `
+          <div class="card-white" style="border-top: 5px solid ${m.color};">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.4rem;">
+              <strong style="font-size:1.15rem;">${sec.key}</strong>
+              <span class="tag ${m.tagClass}">${m.tag}</span>
+            </div>
+            <p class="card-text" style="margin-bottom:0.9rem;">${m.desc}</p>
+            <div style="display:flex; align-items:baseline; gap:0.6rem; margin-bottom:0.45rem;">
+              <span style="font-size:1.85rem; font-weight:900; color:${m.color};">${sec.formal}</span>
+              <span style="font-size:0.85rem; color:var(--ink-muted);">位已納入正式（佔正式 ${formalPct}%）</span>
+            </div>
+            <div class="bar-track" style="margin-bottom:0.5rem;">
+              <div class="bar-fill" style="width:${barW}%; background:${m.color};"></div>
+            </div>
+            <div style="font-size:0.8rem; color:var(--ink-muted);">
+              總推薦 <strong>${sec.total}</strong> 人（待聯繫 ${sec.pendingContact}・已面談 ${sec.interviewed}・暫緩 ${sec.deferred}）
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Slide 5: Study Classes (show non-zero formal + summary of empty)
+      const clsList = (data.classes || []).filter(c => c.formal > 0);
+      const maxCls = Math.max(...clsList.map(c => c.formal), 1);
+      document.getElementById('classes-bars').innerHTML = clsList.length
+        ? clsList.map(c => `
+            <div class="bar-row">
+              <div class="bar-head">
+                <span>${c.name}</span>
+                <span>${c.formal} 人</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill" style="width:${Math.round((c.formal / maxCls) * 100)}%; background: var(--teal);"></div>
+              </div>
+            </div>
+          `).join('')
+        : '<p class="card-text">尚無已納入正式成員資料</p>';
+
+      // Slide 6: Functional Groups
+      const fgList = (data.functionalGroups || []).concat([
+        { group: '未分組／待分配', formal: s.unassignedVolunteersCount || 0, isUnassigned: true }
+      ]);
+      const maxFg = Math.max(s.formalVolunteersCount || 1, 1);
+      document.getElementById('func-groups-bars').innerHTML = fgList.map(g => {
+        const col = g.isUnassigned ? 'var(--amber)' : (g.formal === 0 ? 'var(--brick)' : 'var(--teal)');
+        const hint = g.formal === 0 && !g.isUnassigned ? '（尚缺人手）' : '';
+        return `
+          <div class="bar-row">
+            <div class="bar-head">
+              <span>${g.group} <span style="font-size:0.78rem; color:${col};">${hint}</span></span>
+              <span>${g.formal} 人</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill" style="width:${Math.round((g.formal / maxFg) * 100)}%; background:${col};"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Slide 6: Cadre Tiers
+      const maxTier = Math.max(s.formalCount || 1, 1);
+      document.getElementById('cadre-tiers-bars').innerHTML = (data.cadreTiers || []).map((t, i) => {
+        const cols = ['var(--teal)', 'var(--green)', 'var(--amber)', 'var(--brick)'];
+        const col = cols[i % cols.length];
+        return `
+          <div class="bar-row">
+            <div class="bar-head">
+              <span>${t.tier}</span>
+              <span>${t.formal} 人</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill" style="width:${Math.round((t.formal / maxTier) * 100)}%; background:${col};"></div>
+            </div>
+            <div style="font-size:0.76rem; color:var(--ink-muted); margin-top:0.15rem;">${TIER_DESC[t.tier] || ''}</div>
+          </div>
+        `;
+      }).join('');
+
+      // Slide 6: Titles Pills
+      document.getElementById('titles-pills').innerHTML = (data.titles || [])
+        .filter(t => t.formal > 0)
+        .map(t => `<span class="tag tag-teal">${t.name}：${t.formal} 人</span>`)
+        .join('') || '<span class="card-text">尚無資料</span>';
+
+      // Slide 7: Temples
+      const maxT = Math.max(...(data.temples || []).map(t => t.total), 1);
+      document.getElementById('temples-bars').innerHTML = (data.temples || []).map(t => {
+        const totalW = Math.round((t.total / maxT) * 100);
+        const formalW = Math.round((t.formal / maxT) * 100);
+        const muted = t.total === 0 ? 'color: var(--ink-muted);' : '';
+        return `
+          <div class="bar-row">
+            <div class="bar-head" style="${muted}">
+              <span>${t.temple}${t.total === 0 ? '（尚未提報）' : ''}</span>
+              <span>總 ${t.total} 人（正式 ${t.formal}）</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill-light" style="width:${totalW}%; background: var(--teal);"></div>
+              <div class="bar-fill" style="width:${formalW}%; background: var(--teal);"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Slide 7: Funnel
+      const funnel = [
+        { label: '已納入正式名冊', count: s.formalCount || 0, col: 'var(--green)' },
+        { label: '待聯繫（待初次面談關懷）', count: s.pendingContactCount || 0, col: 'var(--amber)' },
+        { label: '已面談（評估意向中）', count: s.interviewedCount || 0, col: 'var(--teal)' },
+        { label: '暫緩／不納入', count: s.deferredCount || 0, col: '#8E8478' }
+      ];
+      document.getElementById('funnel-bars').innerHTML = funnel.map(f => {
+        const p = s.totalRegistered > 0 ? Math.round((f.count / s.totalRegistered) * 100) : 0;
+        return `
+          <div class="bar-row">
+            <div class="bar-head">
+              <span>${f.label}</span>
+              <span>${f.count} 人（${p}%）</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill" style="width:${p}%; background:${f.col};"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Fetch JSON with JSONP fallback for Apps Script
+    function fetchJsonp(url) {
+      return new Promise((resolve, reject) => {
+        const cbName = '__briefingCb_' + Date.now() + '_' + Math.floor(Math.random() * 10000);
+        const script = document.createElement('script');
+        const sep = url.includes('?') ? '&' : '?';
+        script.src = url + sep + 'callback=' + cbName;
+        const timer = setTimeout(() => {
+          cleanup();
+          reject(new Error('輪詢逾時'));
+        }, 12000);
+
+        function cleanup() {
+          clearTimeout(timer);
+          delete window[cbName];
+          if (script.parentNode) script.parentNode.removeChild(script);
+        }
+        window[cbName] = (data) => { cleanup(); resolve(data); };
+        script.onerror = () => { cleanup(); reject(new Error('JSONP 載入失敗')); };
+        document.body.appendChild(script);
+      });
+    }
+
+    async function loadLiveOrSnapshot(forceRefresh = false) {
+      const statusText = document.getElementById('status-text');
+      if (activeConfig.webAppUrl) {
+        statusText.textContent = '同步最新資料中…';
+        try {
+          const sep = activeConfig.webAppUrl.includes('?') ? '&' : '?';
+          const targetUrl = forceRefresh ? activeConfig.webAppUrl + sep + 'refresh=1' : activeConfig.webAppUrl;
+          let data;
+          try {
+            const resp = await fetch(targetUrl, { cache: 'no-store' });
+            if (!resp.ok) throw new Error('HTTP ' + resp.status);
+            data = await resp.json();
+          } catch (_) {
+            data = await fetchJsonp(targetUrl);
+          }
+          renderData(data, '即時輪詢中', true);
+          return true;
+        } catch (err) {
+          console.warn('Live polling failed, falling back to snapshot:', err);
+        }
+      }
+
+      // Fallback to built-in de-identified snapshot
+      try {
+        const resp = await fetch('./data.json?t=' + Date.now(), { cache: 'no-store' });
+        const snap = await resp.json();
+        renderData(snap, activeConfig.webAppUrl ? '離線快照（重試中）' : '去個資快照模式', false);
+      } catch (err) {
+        statusText.textContent = '資料載入失敗';
+      }
+      return false;
+    }
+
+    function restartPolling() {
+      if (pollTimer) clearInterval(pollTimer);
+      if (activeConfig.webAppUrl) {
+        const ms = Math.max(15, Number(activeConfig.pollIntervalSeconds || 60)) * 1000;
+        pollTimer = setInterval(() => loadLiveOrSnapshot(false), ms);
+      }
+    }
+
+    // Modal handlers
+    const modal = document.getElementById('config-modal');
+    const urlInput = document.getElementById('webapp-url-input');
+    const cfgMsg = document.getElementById('config-msg');
+
+    function openModal() {
+      urlInput.value = activeConfig.webAppUrl || '';
+      cfgMsg.textContent = '';
+      modal.classList.add('open');
+    }
+    document.getElementById('status-btn').addEventListener('click', openModal);
+    document.getElementById('open-config-btn').addEventListener('click', openModal);
+    document.getElementById('close-config-btn').addEventListener('click', () => modal.classList.remove('open'));
+    document.getElementById('refresh-btn').addEventListener('click', () => loadLiveOrSnapshot(true));
+
+    document.getElementById('save-config-btn').addEventListener('click', async () => {
+      const val = urlInput.value.trim();
+      activeConfig.webAppUrl = val;
+      try { localStorage.setItem('penghu_briefing_webapp_url', val); } catch (_) {}
+      cfgMsg.textContent = '正在連線測試…';
+      const ok = await loadLiveOrSnapshot(true);
+      restartPolling();
+      cfgMsg.textContent = ok ? '✅ 已連線即時輪詢！' : (val ? '⚠️ 無法連線該網址，暫時顯示內建快照。' : '已切換回內建快照模式。');
+    });
+
+    document.getElementById('clear-config-btn').addEventListener('click', async () => {
+      urlInput.value = '';
+      activeConfig.webAppUrl = '';
+      try { localStorage.removeItem('penghu_briefing_webapp_url'); } catch (_) {}
+      restartPolling();
+      await loadLiveOrSnapshot(false);
+      cfgMsg.textContent = '已恢復使用內建去個資快照。';
+    });
+
+    // Init: load config.json -> URL param -> localStorage
+    async function init() {
+      try {
+        const res = await fetch('./config.json?t=' + Date.now(), { cache: 'no-store' });
+        if (res.ok) {
+          const cfg = await res.json();
+          if (cfg.webAppUrl) activeConfig.webAppUrl = cfg.webAppUrl.trim();
+          if (cfg.pollIntervalSeconds) activeConfig.pollIntervalSeconds = Number(cfg.pollIntervalSeconds);
+        }
+      } catch (_) {}
+
+      const params = new URLSearchParams(window.location.search);
+      const apiParam = params.get('api');
+      if (apiParam) {
+        activeConfig.webAppUrl = apiParam.trim();
+      } else {
+        try {
+          const saved = localStorage.getItem('penghu_briefing_webapp_url');
+          if (saved) activeConfig.webAppUrl = saved.trim();
+        } catch (_) {}
+      }
+
+      await loadLiveOrSnapshot(false);
+      restartPolling();
+      goToSlide(0);
+    }
+
+    init();
+  </script>
+</body>
+</html>
