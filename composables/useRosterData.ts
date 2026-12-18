@@ -164,44 +164,37 @@ async function initPolling() {
 
   const base = (import.meta as any).env?.BASE_URL || './'
   let webAppUrl = ''
-  let pollInterval = 60
 
   try {
     const res = await fetch(`${base}config.json?t=${Date.now()}`, { cache: 'no-store' })
     if (res.ok) {
       const cfg = await res.json()
       if (cfg.webAppUrl) webAppUrl = String(cfg.webAppUrl).trim()
-      if (cfg.pollIntervalSeconds) pollInterval = Number(cfg.pollIntervalSeconds)
     }
   } catch {}
 
   const apiParam = new URLSearchParams(window.location.search).get('api')
   if (apiParam) webAppUrl = apiParam.trim()
 
-  const loadOnce = async () => {
-    if (webAppUrl) {
-      try {
-        try {
-          const r = await fetch(webAppUrl, { cache: 'no-store' })
-          if (!r.ok) throw new Error('HTTP ' + r.status)
-          rosterData.value = await r.json()
-          return
-        } catch {
-          rosterData.value = await fetchJsonp(webAppUrl)
-          return
-        }
-      } catch {}
-    }
+  if (webAppUrl) {
+    const freshUrl = `${webAppUrl}${webAppUrl.includes('?') ? '&' : '?'}refresh=1&t=${Date.now()}`
     try {
-      const r = await fetch(`${base}data.json?t=${Date.now()}`, { cache: 'no-store' })
-      if (r.ok) rosterData.value = await r.json()
+      try {
+        const r = await fetch(freshUrl, { cache: 'no-store' })
+        if (!r.ok) throw new Error('HTTP ' + r.status)
+        rosterData.value = await r.json()
+        return
+      } catch {
+        rosterData.value = await fetchJsonp(freshUrl)
+        return
+      }
     } catch {}
   }
 
-  await loadOnce()
-  if (webAppUrl) {
-    setInterval(loadOnce, Math.max(15, pollInterval) * 1000)
-  }
+  try {
+    const r = await fetch(`${base}data.json?t=${Date.now()}`, { cache: 'no-store' })
+    if (r.ok) rosterData.value = await r.json()
+  } catch {}
 }
 
 export function useRosterData() {
