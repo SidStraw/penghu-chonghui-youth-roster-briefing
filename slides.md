@@ -1,6 +1,9 @@
 ---
 theme: default
 title: 澎湖崇慧青少年界－成員編制與組織章程
+titleTemplate: '%s'
+htmlAttrs:
+  lang: zh-Hant-TW
 colorSchema: dark
 canvasWidth: 980
 aspectRatio: 16/9

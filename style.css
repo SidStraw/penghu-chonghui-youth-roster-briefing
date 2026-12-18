@@ -49,6 +49,8 @@ nav[aria-label="Slidev navigation"],
   }
 
   .edge-zone,
+  .tool-pill,
+  .toc-backdrop,
   .sync-pill {
     display: none !important;
   }
