@@ -1,0 +1,42 @@
+/* Deep Navy + Amber Gold Slidev Theme */
+:root {
+  --nv-bg: #0d1524;
+  --nv-card: rgba(19, 30, 50, 0.72);
+  --nv-border: rgba(255, 255, 255, 0.11);
+  --nv-gold: #f0b449;
+  --nv-gold-dim: rgba(240, 180, 73, 0.28);
+  --nv-text: #f8fafc;
+  --nv-muted: #94a3b8;
+  --nv-blue: #3b82f6;
+  --nv-green: #10b981;
+  --nv-red: #dc5353;
+  --nv-purple: #8b5cf6;
+  --nv-slate: #64748b;
+}
+
+.slidev-layout {
+  background-color: var(--nv-bg) !important;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.028) 1px, transparent 1px) !important;
+  background-size: 44px 44px !important;
+  color: var(--nv-text) !important;
+  font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", -apple-system, sans-serif !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+
+/* Hide Slidev's default bottom control bar without ever touching #slideshow */
+nav[aria-label="Slidev navigation"],
+.slidev-nav-controls {
+  display: none !important;
+}
+
+/* Prevent closed Slidev Goto dialog autocomplete list from leaking into top-right */
+#slidev-goto-dialog.-top-20 {
+  display: none !important;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
