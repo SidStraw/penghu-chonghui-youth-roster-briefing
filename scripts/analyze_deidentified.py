@@ -5,10 +5,10 @@
 設計原則：
 1. 本腳本僅讀取匯出試算表中的《簡報資料來源》與《下拉選單設定》兩個去個資工作表。
 2. 程式層級完全不讀取《總名冊》之姓名、電話、LINE ID、出生年月日、緊急聯絡人、推薦人與引保師欄位。
-3. 產出之 docs/data.json 與 Apps Script Code.gs 的回傳結構 100% 相容，讓簡報可無縫切換「離線快照」與「即時輪詢」。
+3. 產出之 public/data.json 與 Apps Script Code.gs 的回傳結構 100% 相容，讓簡報可無縫切換「離線快照」與「即時輪詢」。
 
 使用方式：
-  python3 scripts/analyze_deidentified.py --input /path/to/exported.xlsx --output docs/data.json
+  python3 scripts/analyze_deidentified.py --input /path/to/exported.xlsx --output public/data.json
 """
 
 import argparse
@@ -129,15 +129,18 @@ def build_payload(xlsx_path: str) -> dict:
     formal = [x for x in records if x["status"] == "已納入正式名冊"]
     formal_volunteers = [x for x in formal if x["sector"] in ("社會界", "學界")]
 
+    known_statuses = {"已納入正式名冊", "待聯繫", "已面談", "暫緩／不納入"}
     status_counts = {
         "formal": sum(1 for x in records if x["status"] == "已納入正式名冊"),
         "pendingContact": sum(1 for x in records if x["status"] == "待聯繫"),
         "interviewed": sum(1 for x in records if x["status"] == "已面談"),
         "deferred": sum(1 for x in records if x["status"] == "暫緩／不納入"),
+        "other": sum(1 for x in records if x["status"] not in known_statuses),
     }
 
+    sector_keys = ["社會界", "學界", "青少年界"]
     sectors = []
-    for sec in ["社會界", "學界", "青少年界"]:
+    for sec in sector_keys:
         sectors.append({
             "key": sec,
             "total": sum(1 for x in records if x["sector"] == sec),
@@ -145,6 +148,16 @@ def build_payload(xlsx_path: str) -> dict:
             "pendingContact": sum(1 for x in records if x["sector"] == sec and x["status"] == "待聯繫"),
             "interviewed": sum(1 for x in records if x["sector"] == sec and x["status"] == "已面談"),
             "deferred": sum(1 for x in records if x["sector"] == sec and x["status"] == "暫緩／不納入"),
+        })
+    other_sector_total = sum(1 for x in records if x["sector"] not in sector_keys)
+    if other_sector_total > 0:
+        sectors.append({
+            "key": "其他",
+            "total": other_sector_total,
+            "formal": sum(1 for x in formal if x["sector"] not in sector_keys),
+            "pendingContact": sum(1 for x in records if x["sector"] not in sector_keys and x["status"] == "待聯繫"),
+            "interviewed": sum(1 for x in records if x["sector"] not in sector_keys and x["status"] == "已面談"),
+            "deferred": sum(1 for x in records if x["sector"] not in sector_keys and x["status"] == "暫緩／不納入"),
         })
 
     temple_stats = []
@@ -154,6 +167,15 @@ def build_payload(xlsx_path: str) -> dict:
             "total": sum(1 for x in records if x["temple"] == t),
             "formal": sum(1 for x in formal if x["temple"] == t),
             "pending": sum(1 for x in records if x["temple"] == t and x["status"] in ("待聯繫", "已面談")),
+        })
+    active_temples_count = sum(1 for x in temple_stats if x["total"] > 0)
+    other_temple_total = sum(1 for x in records if x["temple"] not in temples)
+    if other_temple_total > 0:
+        temple_stats.append({
+            "temple": "其他／未填寫",
+            "total": other_temple_total,
+            "formal": sum(1 for x in formal if x["temple"] not in temples),
+            "pending": sum(1 for x in records if x["temple"] not in temples and x["status"] in ("待聯繫", "已面談")),
         })
 
     functional_groups = [
@@ -171,6 +193,13 @@ def build_payload(xlsx_path: str) -> dict:
         }
         for c in CLASSES_ORDER
     ]
+    other_class_total = sum(1 for x in records if x["studyClass"] not in CLASSES_ORDER)
+    if other_class_total > 0:
+        classes.append({
+            "name": "其他",
+            "formal": sum(1 for x in formal if x["studyClass"] not in CLASSES_ORDER),
+            "total": other_class_total,
+        })
 
     titles = [
         {
@@ -180,11 +209,24 @@ def build_payload(xlsx_path: str) -> dict:
         }
         for t in TITLES_ORDER
     ]
+    other_title_total = sum(1 for x in records if x["title"] not in TITLES_ORDER)
+    if other_title_total > 0:
+        titles.append({
+            "name": "其他",
+            "formal": sum(1 for x in formal if x["title"] not in TITLES_ORDER),
+            "total": other_title_total,
+        })
 
     cadre_tiers = [
         {"tier": tier, "formal": sum(1 for x in formal if x["cadreTier"] == tier)}
         for tier in CADRE_TIERS
     ]
+    other_tier_formal = sum(1 for x in formal if x["cadreTier"] not in CADRE_TIERS)
+    if other_tier_formal > 0:
+        cadre_tiers.append({
+            "tier": "未指定／其他",
+            "formal": other_tier_formal,
+        })
     core_count = sum(1 for x in formal if x["cadreTier"] == "核心策劃")
     reserve_count = sum(1 for x in formal if x["cadreTier"] == "儲備核心")
 
@@ -206,9 +248,10 @@ def build_payload(xlsx_path: str) -> dict:
             "pendingContactCount": status_counts["pendingContact"],
             "interviewedCount": status_counts["interviewed"],
             "deferredCount": status_counts["deferred"],
+            "otherStatusCount": status_counts["other"],
             "conversionRate": round(status_counts["formal"] / len(records), 4) if records else 0,
             "totalTemples": len(temples),
-            "activeTemples": sum(1 for x in temple_stats if x["total"] > 0),
+            "activeTemples": active_temples_count,
             "formalVolunteersCount": len(formal_volunteers),
             "assignedVolunteersCount": assigned_volunteers,
             "unassignedVolunteersCount": unassigned_volunteers,
@@ -225,14 +268,14 @@ def build_payload(xlsx_path: str) -> dict:
         "classes": classes,
         "titles": titles,
         "cadreTiers": cadre_tiers,
-        "deidentifiedRows": records,
+        "deidentifiedRows": formal,
     }
 
 
 def main():
     parser = argparse.ArgumentParser(description="產出去個資的簡報統計 JSON")
     parser.add_argument("--input", required=True, help="匯出之試算表 .xlsx 路徑")
-    parser.add_argument("--output", required=True, help="輸出之去個資 JSON 路徑（如 docs/data.json）")
+    parser.add_argument("--output", required=True, help="輸出之去個資 JSON 路徑（如 public/data.json）")
     args = parser.parse_args()
 
     payload = build_payload(args.input)

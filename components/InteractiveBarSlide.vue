@@ -26,6 +26,7 @@ const maxVal = computed(() => {
   return Math.max(...props.items.map(i => i.value), 1)
 })
 
+const isInteractive = computed(() => !props.fixedRightHero && !props.fixedRightTitle && !props.fixedRightDesc)
 const currentItem = computed(() => props.items[activeIdx.value] || props.items[0])
 
 function barWidth(v: number) {
@@ -43,8 +44,8 @@ function barWidth(v: number) {
           v-for="(item, i) in items"
           :key="item.label"
           class="bar-item"
-          :class="{ active: i === activeIdx }"
-          @click.stop="activeIdx = i"
+          :class="{ interactive: isInteractive, active: isInteractive && i === activeIdx }"
+          @click.stop="isInteractive && (activeIdx = i)"
         >
           <div class="bar-label">{{ item.label }}</div>
           <div class="bar-track">
@@ -101,13 +102,16 @@ function barWidth(v: number) {
   gap: 12px;
   padding: 10px 14px;
   border-radius: 999px;
-  cursor: pointer;
+  cursor: default;
   transition: background-color 0.16s ease;
 }
-.bar-item:hover {
+.bar-item.interactive {
+  cursor: pointer;
+}
+.bar-item.interactive:hover {
   background: rgba(255, 255, 255, 0.05);
 }
-.bar-item.active {
+.bar-item.interactive.active {
   background: rgba(255, 255, 255, 0.085);
 }
 .bar-label {

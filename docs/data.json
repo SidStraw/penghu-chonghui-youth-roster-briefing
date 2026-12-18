@@ -13,6 +13,7 @@
     "pendingContactCount": 4,
     "interviewedCount": 1,
     "deferredCount": 1,
+    "otherStatusCount": 0,
     "conversionRate": 0.5385,
     "totalTemples": 7,
     "activeTemples": 2,
@@ -248,26 +249,6 @@
       "cadreTier": "執行支援"
     },
     {
-      "status": "待聯繫",
-      "identity": "社會青年",
-      "sector": "社會界",
-      "temple": "宏德壇",
-      "studyClass": "行德",
-      "title": "講師",
-      "functionalGroup": "未分組",
-      "cadreTier": "執行支援"
-    },
-    {
-      "status": "待聯繫",
-      "identity": "社會青年",
-      "sector": "社會界",
-      "temple": "宏德壇",
-      "studyClass": "行德",
-      "title": "壇主",
-      "functionalGroup": "未分組",
-      "cadreTier": "執行支援"
-    },
-    {
       "status": "已納入正式名冊",
       "identity": "社會青年",
       "sector": "社會界",
@@ -288,16 +269,6 @@
       "cadreTier": "儲備核心"
     },
     {
-      "status": "暫緩／不納入",
-      "identity": "社會青年",
-      "sector": "社會界",
-      "temple": "宏禮壇",
-      "studyClass": "培德",
-      "title": "道親",
-      "functionalGroup": "未分組",
-      "cadreTier": "執行支援"
-    },
-    {
       "status": "已納入正式名冊",
       "identity": "社會青年",
       "sector": "社會界",
@@ -308,16 +279,6 @@
       "cadreTier": "儲備核心"
     },
     {
-      "status": "待聯繫",
-      "identity": "社會青年",
-      "sector": "社會界",
-      "temple": "宏禮壇",
-      "studyClass": "尚未參班",
-      "title": "道親",
-      "functionalGroup": "未分組",
-      "cadreTier": "執行支援"
-    },
-    {
       "status": "已納入正式名冊",
       "identity": "社會青年",
       "sector": "社會界",
@@ -328,31 +289,11 @@
       "cadreTier": "執行支援"
     },
     {
-      "status": "已面談",
-      "identity": "國中",
-      "sector": "青少年界",
-      "temple": "宏禮壇",
-      "studyClass": "青少年班",
-      "title": "道親",
-      "functionalGroup": "未分組",
-      "cadreTier": "學員（青少年界）"
-    },
-    {
       "status": "已納入正式名冊",
       "identity": "國中",
       "sector": "青少年界",
       "temple": "宏禮壇",
       "studyClass": "青少年班",
-      "title": "道親",
-      "functionalGroup": "未分組",
-      "cadreTier": "學員（青少年界）"
-    },
-    {
-      "status": "待聯繫",
-      "identity": "高中生",
-      "sector": "學界",
-      "temple": "宏禮壇",
-      "studyClass": "尚未參班",
       "title": "道親",
       "functionalGroup": "未分組",
       "cadreTier": "學員（青少年界）"

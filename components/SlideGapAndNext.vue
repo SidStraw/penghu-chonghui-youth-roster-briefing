@@ -8,6 +8,24 @@ const stuFormal = computed(() => rosterData.value.sectors.find(x => x.key === '�
 const stuPending = computed(() => rosterData.value.sectors.find(x => x.key === '學界')?.pendingContact ?? 0)
 const socFormal = computed(() => rosterData.value.sectors.find(x => x.key === '社會界')?.formal ?? 0)
 const ythFormal = computed(() => rosterData.value.sectors.find(x => x.key === '青少年界')?.formal ?? 0)
+const inactiveTemples = computed(() => Math.max(s.value.totalTemples - s.value.activeTemples, 0))
+const emptyGroupsText = computed(() => {
+  const empty = rosterData.value.functionalGroups.filter(x => x.formal === 0).map(x => x.group)
+  return empty.length > 0 ? `補齊${empty.join('與')}` : '強化各功能組分工協作'
+})
+const groupActionDesc = computed(() => {
+  const unassigned = s.value.unassignedVolunteersCount
+  if (unassigned > 0) {
+    return `指派 ${unassigned} 位未分組正式志工，${emptyGroupsText.value}。`
+  }
+  return `正式志工皆已完成分組，持續${emptyGroupsText.value}與雙人備位傳承。`
+})
+const templeActionDesc = computed(() => {
+  if (inactiveTemples.value > 0) {
+    return `邀請其餘 ${inactiveTemples.value} 個公壇共同推薦，擴大參與並銜接大專與高中學界人才。`
+  }
+  return '所有公壇皆已參與推薦，持續深化各壇青年與學界人才銜接。'
+})
 </script>
 
 <template>
@@ -15,18 +33,25 @@ const ythFormal = computed(() => rosterData.value.sectors.find(x => x.key === '�
     kicker="10 · 結構洞察與下一步"
     title="當前關鍵缺口與三大優先推動方向"
     right-note="穩固梯隊・補強組別・開發學界"
-    footer-note="澎湖崇慧青少年界｜簡報完"
+    footer-note="穩固梯隊・補強組別・開發學界"
   >
     <div class="final-wrap">
       <!-- Top Insight Highlight -->
       <div class="gap-banner">
         <div class="gap-num tabular">{{ stuFormal }} 位</div>
         <div class="gap-text">
-          <div class="gap-title">目前正式名冊尚無 <span class="gold">學界（大專／高中）</span> 成員</div>
+          <div class="gap-title">
+            <template v-if="stuFormal === 0">
+              目前正式名冊尚無 <span class="gold">學界（大專／高中）</span> 成員
+            </template>
+            <template v-else>
+              目前正式名冊已有 <span class="gold">學界（大專／高中）</span> {{ stuFormal }} 位成員
+            </template>
+          </div>
           <div class="gap-pills">
             <span class="gp">社會界主力：<strong class="gold">{{ socFormal }} 位</strong></span>
             <span class="gp">青少年界道苗：<strong class="gold">{{ ythFormal }} 位</strong></span>
-            <span class="gp">待聯繫高中生：<strong class="gold">{{ stuPending }} 位</strong></span>
+            <span class="gp">待聯繫學界：<strong class="gold">{{ stuPending }} 位</strong></span>
           </div>
         </div>
       </div>
@@ -41,12 +66,12 @@ const ythFormal = computed(() => rosterData.value.sectors.find(x => x.key === '�
         <div class="act-card">
           <div class="act-num">02</div>
           <div class="act-title">落實分組與雙人備位</div>
-          <div class="act-desc">指派 {{ s.unassignedVolunteersCount }} 位未分組社會界志工，補齊成全組與影音紀錄組。</div>
+          <div class="act-desc">{{ groupActionDesc }}</div>
         </div>
         <div class="act-card">
           <div class="act-num">03</div>
           <div class="act-title">擴大公壇與銜接學界</div>
-          <div class="act-desc">邀請其餘 {{ s.totalTemples - s.activeTemples }} 個公壇共同推薦，填補學界大專與高中生斷層。</div>
+          <div class="act-desc">{{ templeActionDesc }}</div>
         </div>
       </div>
     </div>

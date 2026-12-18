@@ -16,7 +16,11 @@ const templeOptions = computed(() => {
   return ['全部', ...Array.from(set)]
 })
 
-const tierOptions = ['全部', '核心策劃', '儲備核心', '執行支援', '學員（青少年界）']
+const tierOptions = computed(() => {
+  const base = ['核心策劃', '儲備核心', '執行支援', '學員（青少年界）']
+  const extras = Array.from(new Set(formalRows.value.map(r => r.cadreTier))).filter(t => !base.includes(t))
+  return ['全部', ...base, ...extras]
+})
 
 const filteredRows = computed(() =>
   formalRows.value.filter(r => {
@@ -36,6 +40,10 @@ function tierChipClass(tier: string) {
 
 <template>
   <div class="filter-wrap">
+    <!-- Privacy Note -->
+    <div class="privacy-note">
+      為保護道親隱私，此表完全不列姓名與聯絡方式，僅供核對各公壇與幹部人力結構。
+    </div>
     <!-- Filter Bar -->
     <div class="filter-bar">
       <div class="filter-group">
@@ -105,7 +113,15 @@ function tierChipClass(tier: string) {
   display: flex;
   flex-direction: column;
   height: 392px;
-  gap: 12px;
+  gap: 10px;
+}
+.privacy-note {
+  font-size: 12.5px;
+  color: var(--nv-muted);
+  background: rgba(240, 180, 73, 0.07);
+  border: 1px solid rgba(240, 180, 73, 0.22);
+  border-radius: 9px;
+  padding: 6px 14px;
 }
 .filter-bar {
   display: flex;
@@ -156,7 +172,10 @@ function tierChipClass(tier: string) {
   background: var(--nv-card);
   border: 1px solid var(--nv-border);
   border-radius: 14px;
-  overflow: hidden;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(240, 180, 73, 0.35) transparent;
 }
 table {
   width: 100%;
@@ -168,6 +187,10 @@ thead tr {
   background: rgba(240, 180, 73, 0.14);
 }
 th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: #1d293e;
   padding: 10px 16px;
   font-weight: 700;
   color: var(--nv-gold);

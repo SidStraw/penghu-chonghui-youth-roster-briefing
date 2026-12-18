@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useNav } from '@slidev/client'
+import { useRosterData } from '../composables/useRosterData'
 
 const props = defineProps<{
   kicker?: string
@@ -11,12 +12,19 @@ const props = defineProps<{
 }>()
 
 const { currentPage, total, prev, next } = useNav()
+const { rosterData, isRefreshing, refreshNow } = useRosterData()
 
 const progressWidth = computed(() => `${(currentPage.value / Math.max(total.value, 1)) * 100}%`)
 const pageText = computed(() => {
   const cur = String(currentPage.value).padStart(2, '0')
   const tot = String(total.value).padStart(2, '0')
   return `${cur} / ${tot}`
+})
+const syncLabel = computed(() => {
+  const meta = rosterData.value.meta
+  const mode = meta?.sourceMode === 'live-apps-script' ? '即時資料' : '離線快照'
+  const ts = (meta?.generatedAt || '').slice(0, 16)
+  return ts ? `${mode}｜${ts}` : mode
 })
 </script>
 
@@ -60,7 +68,22 @@ const pageText = computed(() => {
         <span class="gold-dot"></span>
         <span>{{ footerNote || '澎湖崇慧青少年界' }}</span>
       </div>
-      <div class="page-pill tabular">{{ pageText }}</div>
+      <div class="footer-right">
+        <button
+          type="button"
+          class="sync-pill tabular"
+          :disabled="isRefreshing"
+          :title="isRefreshing ? '正在更新資料...' : '點選立即重新整理最新資料'"
+          @click.stop="refreshNow(true)"
+        >
+          <span
+            class="sync-dot"
+            :class="{ live: rosterData.meta?.sourceMode === 'live-apps-script', spinning: isRefreshing }"
+          ></span>
+          <span>{{ isRefreshing ? '更新中...' : syncLabel }}</span>
+        </button>
+        <div class="page-pill tabular">{{ pageText }}</div>
+      </div>
     </footer>
 
     <!-- Bottom Gold Progress Line -->
@@ -172,6 +195,47 @@ const pageText = computed(() => {
   border-radius: 50%;
   background: var(--nv-gold);
   display: inline-block;
+}
+.footer-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sync-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--nv-muted);
+  font-size: 11px;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+.sync-pill:hover:not(:disabled) {
+  border-color: var(--nv-gold);
+  color: var(--nv-text);
+}
+.sync-pill:disabled {
+  cursor: wait;
+  opacity: 0.75;
+}
+.sync-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--nv-muted);
+  display: inline-block;
+}
+.sync-dot.live {
+  background: var(--nv-green);
+}
+.sync-dot.spinning {
+  background: var(--nv-gold);
 }
 .page-pill {
   padding: 2px 11px;

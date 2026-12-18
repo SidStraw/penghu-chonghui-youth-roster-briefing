@@ -6,6 +6,7 @@ export interface RosterSummary {
   pendingContactCount: number
   interviewedCount: number
   deferredCount: number
+  otherStatusCount?: number
   conversionRate: number
   totalTemples: number
   activeTemples: number
@@ -65,6 +66,7 @@ const FALLBACK_DATA: RosterPayload = {
     pendingContactCount: 4,
     interviewedCount: 1,
     deferredCount: 1,
+    otherStatusCount: 0,
     conversionRate: 0.5385,
     totalTemples: 7,
     activeTemples: 2,
@@ -130,7 +132,11 @@ const FALLBACK_DATA: RosterPayload = {
 }
 
 const rosterData = ref<RosterPayload>(FALLBACK_DATA)
+const isRefreshing = ref(false)
 let initialized = false
+let resolvedWebAppUrl = ''
+let resolvedBase = './'
+let pollTimer: ReturnType<typeof setInterval> | null = null
 
 function fetchJsonp(url: string): Promise<RosterPayload> {
   return new Promise((resolve, reject) => {
@@ -158,46 +164,86 @@ function fetchJsonp(url: string): Promise<RosterPayload> {
   })
 }
 
+async function fetchLiveData(forceRefresh: boolean): Promise<boolean> {
+  if (!resolvedWebAppUrl) return false
+  const sep = resolvedWebAppUrl.includes('?') ? '&' : '?'
+  // 一般輪詢不帶 refresh=1，以善用 Apps Script 60 秒伺服器快取；僅手動更新時強制刷新
+  const query = forceRefresh ? `refresh=1&t=${Date.now()}` : `t=${Date.now()}`
+  const targetUrl = `${resolvedWebAppUrl}${sep}${query}`
+  try {
+    try {
+      const r = await fetch(targetUrl, { cache: 'no-store' })
+      if (!r.ok) throw new Error('HTTP ' + r.status)
+      rosterData.value = await r.json()
+      return true
+    } catch {
+      rosterData.value = await fetchJsonp(targetUrl)
+      return true
+    }
+  } catch {
+    return false
+  }
+}
+
+async function fetchSnapshotData(): Promise<boolean> {
+  try {
+    const r = await fetch(`${resolvedBase}data.json?t=${Date.now()}`, { cache: 'no-store' })
+    if (r.ok) {
+      rosterData.value = await r.json()
+      return true
+    }
+  } catch {}
+  return false
+}
+
+async function refreshNow(forceRefresh = true) {
+  if (typeof window === 'undefined' || isRefreshing.value) return
+  isRefreshing.value = true
+  try {
+    const ok = await fetchLiveData(forceRefresh)
+    if (!ok) {
+      await fetchSnapshotData()
+    }
+  } finally {
+    isRefreshing.value = false
+  }
+}
+
 async function initPolling() {
   if (initialized || typeof window === 'undefined') return
   initialized = true
 
-  const base = (import.meta as any).env?.BASE_URL || './'
-  let webAppUrl = ''
+  resolvedBase = (import.meta as any).env?.BASE_URL || './'
+  let pollIntervalSeconds = 60
 
   try {
-    const res = await fetch(`${base}config.json?t=${Date.now()}`, { cache: 'no-store' })
+    const res = await fetch(`${resolvedBase}config.json?t=${Date.now()}`, { cache: 'no-store' })
     if (res.ok) {
       const cfg = await res.json()
-      if (cfg.webAppUrl) webAppUrl = String(cfg.webAppUrl).trim()
+      if (cfg.webAppUrl) resolvedWebAppUrl = String(cfg.webAppUrl).trim()
+      const parsedInterval = Number(cfg.pollIntervalSeconds)
+      if (Number.isFinite(parsedInterval) && parsedInterval >= 15) {
+        pollIntervalSeconds = parsedInterval
+      }
     }
   } catch {}
 
   const apiParam = new URLSearchParams(window.location.search).get('api')
-  if (apiParam) webAppUrl = apiParam.trim()
+  if (apiParam) resolvedWebAppUrl = apiParam.trim()
 
-  if (webAppUrl) {
-    const freshUrl = `${webAppUrl}${webAppUrl.includes('?') ? '&' : '?'}refresh=1&t=${Date.now()}`
-    try {
-      try {
-        const r = await fetch(freshUrl, { cache: 'no-store' })
-        if (!r.ok) throw new Error('HTTP ' + r.status)
-        rosterData.value = await r.json()
-        return
-      } catch {
-        rosterData.value = await fetchJsonp(freshUrl)
-        return
-      }
-    } catch {}
+  // 初次載入使用伺服器快取（不強制 refresh=1）
+  await refreshNow(false)
+
+  // 啟動背景定時輪詢（分頁隱藏時暫停，避免浪費配額）
+  if (resolvedWebAppUrl && !pollTimer) {
+    pollTimer = setInterval(() => {
+      if (typeof document !== 'undefined' && document.hidden) return
+      void refreshNow(false)
+    }, pollIntervalSeconds * 1000)
   }
-
-  try {
-    const r = await fetch(`${base}data.json?t=${Date.now()}`, { cache: 'no-store' })
-    if (r.ok) rosterData.value = await r.json()
-  } catch {}
 }
 
 export function useRosterData() {
   initPolling()
-  return { rosterData }
+  return { rosterData, isRefreshing, refreshNow }
 }

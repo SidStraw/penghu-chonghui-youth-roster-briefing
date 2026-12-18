@@ -4,13 +4,17 @@ import { useRosterData } from '../composables/useRosterData'
 
 const { rosterData } = useRosterData()
 const s = computed(() => rosterData.value.summary)
-const conv = computed(() => `${(s.value.conversionRate * 100).toFixed(1)}%`)
+const inProgress = computed(() => s.value.pendingContactCount + s.value.interviewedCount)
+const displayYear = computed(() => {
+  const m = String(rosterData.value.meta?.generatedAt || '').match(/^(\d{4})/)
+  return m ? m[1] : String(new Date().getFullYear())
+})
 </script>
 
 <template>
   <SlideShell is-cover footer-note="澎湖崇慧青少年界">
     <div class="cover-wrap">
-      <div class="cover-badge">2026 成員編制與組織章程</div>
+      <div class="cover-badge">{{ displayYear }} 成員編制與組織章程</div>
       <h1 class="cover-title">
         澎湖崇慧<span class="gold">青少年界</span><br />
         成員編制與現況
@@ -29,8 +33,12 @@ const conv = computed(() => `${(s.value.conversionRate * 100).toFixed(1)}%`)
           <div class="kpi-lbl">已納入正式名冊</div>
         </div>
         <div class="kpi-box">
-          <div class="kpi-num tabular">{{ conv }}</div>
-          <div class="kpi-lbl">整體納入轉換率</div>
+          <div class="kpi-num tabular" style="color: #60a5fa;">{{ inProgress }}</div>
+          <div class="kpi-lbl">聯繫／面談跟進中</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-num tabular" style="color: #34d399;">{{ s.activeTemples }} / {{ s.totalTemples }}</div>
+          <div class="kpi-lbl">已參與公壇數</div>
         </div>
       </div>
     </div>
@@ -74,11 +82,11 @@ const conv = computed(() => `${(s.value.conversionRate * 100).toFixed(1)}%`)
   gap: 16px;
 }
 .kpi-box {
-  width: 178px;
+  width: 172px;
   background: var(--nv-card);
   border: 1px solid var(--nv-border);
   border-radius: 12px;
-  padding: 16px 20px;
+  padding: 16px 18px;
 }
 .kpi-num {
   font-size: 32px;

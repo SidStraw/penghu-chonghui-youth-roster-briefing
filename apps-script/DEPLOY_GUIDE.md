@@ -41,7 +41,7 @@
 有兩種方式可啟用即時輪詢（預設每 60 秒自動輪詢一次，亦可手動點擊「立即更新」）：
 
 ### 方式 A（推薦，所有長輩打開即自動同步）
-編輯本儲存庫的 `docs/config.json`，將 `webAppUrl` 填入剛剛複製的網址並推送至 GitHub：
+編輯本儲存庫的 `public/config.json`，將 `webAppUrl` 填入剛剛複製的網址，執行 `pnpm build` 更新 `docs/` 後推送至 GitHub：
 
 ```json
 {
@@ -51,6 +51,7 @@
 ```
 
 ### 方式 B（免改程式碼，直接測試或分享）
-1. 在線上簡報右上角點擊 **「連線設定」**，貼上 Web App 網址並按「套用並立即同步」（會記在該裝置瀏覽器中）。
-2. 或直接在簡報網址後方加上參數分享：
-   `https://sidstraw.github.io/penghu-chonghui-youth-roster-briefing/?api=https://script.google.com/macros/s/你的部署ID/exec`
+直接在簡報網址後方加上 `?api=` 參數分享：
+`https://sidstraw.github.io/penghu-chonghui-youth-roster-briefing/?api=https://script.google.com/macros/s/你的部署ID/exec`
+
+簡報右下角會顯示目前的資料來源（「即時資料」或「離線快照」）與更新時間，點選即可手動強制重新整理。

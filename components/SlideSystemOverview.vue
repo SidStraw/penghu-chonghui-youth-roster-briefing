@@ -1,6 +1,12 @@
+<script setup lang="ts">
+import { useRosterData } from '../composables/useRosterData'
+
+const { rosterData } = useRosterData()
+</script>
+
 <template>
   <SlideShell
-    kicker="01 · 報表與維護運作"
+    kicker="09 · 報表與維護運作"
     title="這份名冊在做什麼？維護者平常在忙什麼？"
     right-note="一表驅動全隊運作"
     footer-note="只需維護唯一的《總名冊》，其餘分頁與統計皆自動同步"
@@ -12,7 +18,7 @@
         <div class="flow-stack">
           <div class="node node-muted">
             <div class="n-title">各公壇提報推薦人選</div>
-            <div class="n-sub">涵蓋 7 個公壇人才來源</div>
+            <div class="n-sub">涵蓋 {{ rosterData.summary.totalTemples }} 個公壇人才來源</div>
           </div>
 
           <div class="arrow-down">↓</div>

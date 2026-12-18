@@ -40,3 +40,20 @@ nav[aria-label="Slidev navigation"],
 .tabular {
   font-variant-numeric: tabular-nums;
 }
+
+/* Print-friendly rules without altering on-screen color theme */
+@media print {
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .edge-zone,
+  .sync-pill {
+    display: none !important;
+  }
+
+  .table-box {
+    overflow: visible !important;
+  }
+}

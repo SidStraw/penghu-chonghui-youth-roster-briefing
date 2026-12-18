@@ -95,15 +95,17 @@ function buildDeidentifiedBriefingPayload_() {
 
   const formal = records.filter(function (x) { return x.status === '已納入正式名冊'; });
 
-  // 1. 狀態統計
+  // 1. 狀態統計（含未匹配狀態兜底，確保總數一致）
+  const knownStatuses = ['已納入正式名冊', '待聯繫', '已面談', '暫緩／不納入'];
   const statusCounts = {
     formal: countWhere_(records, function (x) { return x.status === '已納入正式名冊'; }),
     pendingContact: countWhere_(records, function (x) { return x.status === '待聯繫'; }),
     interviewed: countWhere_(records, function (x) { return x.status === '已面談'; }),
-    deferred: countWhere_(records, function (x) { return x.status === '暫緩／不納入'; })
+    deferred: countWhere_(records, function (x) { return x.status === '暫緩／不納入'; }),
+    other: countWhere_(records, function (x) { return knownStatuses.indexOf(x.status) === -1; })
   };
 
-  // 2. 三大界別統計
+  // 2. 三大界別統計（若有未對應身分別，自動補列「其他」）
   const sectorKeys = ['社會界', '學界', '青少年界'];
   const sectors = sectorKeys.map(function (sec) {
     return {
@@ -115,8 +117,19 @@ function buildDeidentifiedBriefingPayload_() {
       deferred: countWhere_(records, function (x) { return x.sector === sec && x.status === '暫緩／不納入'; })
     };
   });
+  const otherSectorTotal = countWhere_(records, function (x) { return sectorKeys.indexOf(x.sector) === -1; });
+  if (otherSectorTotal > 0) {
+    sectors.push({
+      key: '其他',
+      total: otherSectorTotal,
+      formal: countWhere_(formal, function (x) { return sectorKeys.indexOf(x.sector) === -1; }),
+      pendingContact: countWhere_(records, function (x) { return sectorKeys.indexOf(x.sector) === -1 && x.status === '待聯繫'; }),
+      interviewed: countWhere_(records, function (x) { return sectorKeys.indexOf(x.sector) === -1 && x.status === '已面談'; }),
+      deferred: countWhere_(records, function (x) { return sectorKeys.indexOf(x.sector) === -1 && x.status === '暫緩／不納入'; })
+    });
+  }
 
-  // 3. 公壇分佈統計（保留 0 人公壇，讓長輩一眼看出尚未開拓之公壇）
+  // 3. 公壇分佈統計（保留 0 人公壇；若有清單外公壇或未填寫，補列「其他／未填寫」）
   const templeStats = temples.map(function (t) {
     return {
       temple: t,
@@ -128,6 +141,17 @@ function buildDeidentifiedBriefingPayload_() {
     };
   });
   const activeTemplesCount = countWhere_(templeStats, function (x) { return x.total > 0; });
+  const otherTempleTotal = countWhere_(records, function (x) { return temples.indexOf(x.temple) === -1; });
+  if (otherTempleTotal > 0) {
+    templeStats.push({
+      temple: '其他／未填寫',
+      total: otherTempleTotal,
+      formal: countWhere_(formal, function (x) { return temples.indexOf(x.temple) === -1; }),
+      pending: countWhere_(records, function (x) {
+        return temples.indexOf(x.temple) === -1 && (x.status === '待聯繫' || x.status === '已面談');
+      })
+    });
+  }
 
   // 4. 四大功能組統計（母數為社會界＋學界正式志工，青少年學員免列組）
   const formalVolunteers = formal.filter(function (x) {
@@ -142,7 +166,7 @@ function buildDeidentifiedBriefingPayload_() {
   const assignedVolunteers = functionalGroups.reduce(function (sum, g) { return sum + g.formal; }, 0);
   const unassignedVolunteers = formalVolunteers.length - assignedVolunteers;
 
-  // 5. 班程進修統計（正式成員）
+  // 5. 班程進修統計（正式成員，含未匹配兜底）
   const classes = BRIEFING_API_CONFIG.CLASSES_ORDER.map(function (c) {
     return {
       name: c,
@@ -150,8 +174,16 @@ function buildDeidentifiedBriefingPayload_() {
       total: countWhere_(records, function (x) { return x.studyClass === c; })
     };
   });
+  const otherClassTotal = countWhere_(records, function (x) { return BRIEFING_API_CONFIG.CLASSES_ORDER.indexOf(x.studyClass) === -1; });
+  if (otherClassTotal > 0) {
+    classes.push({
+      name: '其他',
+      formal: countWhere_(formal, function (x) { return BRIEFING_API_CONFIG.CLASSES_ORDER.indexOf(x.studyClass) === -1; }),
+      total: otherClassTotal
+    });
+  }
 
-  // 6. 天職結構統計（正式成員）
+  // 6. 天職結構統計（正式成員，含未匹配兜底）
   const titles = BRIEFING_API_CONFIG.TITLES_ORDER.map(function (t) {
     return {
       name: t,
@@ -159,14 +191,29 @@ function buildDeidentifiedBriefingPayload_() {
       total: countWhere_(records, function (x) { return x.title === t; })
     };
   });
+  const otherTitleTotal = countWhere_(records, function (x) { return BRIEFING_API_CONFIG.TITLES_ORDER.indexOf(x.title) === -1; });
+  if (otherTitleTotal > 0) {
+    titles.push({
+      name: '其他',
+      formal: countWhere_(formal, function (x) { return BRIEFING_API_CONFIG.TITLES_ORDER.indexOf(x.title) === -1; }),
+      total: otherTitleTotal
+    });
+  }
 
-  // 7. 幹部梯隊統計（正式成員）
+  // 7. 幹部梯隊統計（正式成員，含未匹配兜底）
   const cadreTiers = BRIEFING_API_CONFIG.CADRE_TIERS.map(function (tier) {
     return {
       tier: tier,
       formal: countWhere_(formal, function (x) { return x.cadreTier === tier; })
     };
   });
+  const otherTierFormal = countWhere_(formal, function (x) { return BRIEFING_API_CONFIG.CADRE_TIERS.indexOf(x.cadreTier) === -1; });
+  if (otherTierFormal > 0) {
+    cadreTiers.push({
+      tier: '未指定／其他',
+      formal: otherTierFormal
+    });
+  }
   const coreCount = countWhere_(formal, function (x) { return x.cadreTier === '核心策劃'; });
   const reserveCount = countWhere_(formal, function (x) { return x.cadreTier === '儲備核心'; });
 
@@ -185,6 +232,7 @@ function buildDeidentifiedBriefingPayload_() {
       pendingContactCount: statusCounts.pendingContact,
       interviewedCount: statusCounts.interviewed,
       deferredCount: statusCounts.deferred,
+      otherStatusCount: statusCounts.other,
       conversionRate: records.length > 0 ? Number((statusCounts.formal / records.length).toFixed(4)) : 0,
       totalTemples: temples.length,
       activeTemples: activeTemplesCount,
@@ -204,8 +252,8 @@ function buildDeidentifiedBriefingPayload_() {
     classes: classes,
     titles: titles,
     cadreTiers: cadreTiers,
-    // 僅輸出 7 個去個資欄位，供前端互動篩選，無任何個人識別資訊
-    deidentifiedRows: records
+    // 僅輸出已納入正式名冊的去個資欄位供前端篩選，不暴露待聯繫／暫緩人員明細以降低反推風險
+    deidentifiedRows: formal
   };
 }
 
